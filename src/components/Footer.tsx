@@ -1,57 +1,101 @@
-import { FaLinkedin, FaGithub, FaInstagram } from 'react-icons/fa'
+import { Link } from 'react-router-dom'
+import { FaLinkedin, FaGithub, FaInstagram, FaPhone, FaEnvelope } from 'react-icons/fa'
 
-interface FooterProps {
-  onSocialTap: (url: string) => void
-}
+const Footer = () => {
+  const openUrl = (url: string) => {
+    window.open(url, '_blank', 'noopener,noreferrer')
+  }
 
-const Footer = ({ onSocialTap }: FooterProps) => {
   return (
-    <div className="max-w-7xl mx-auto px-6 md:px-8">
-      <div className="border-t border-gray-200 pt-12">
-        <div className="flex flex-col md:flex-row justify-between items-center gap-6 mb-8">
-          {/* Logo */}
-          <div className="flex items-center gap-3">
-            <img src="/logo.jpeg" alt="Logo" className="w-8 h-8 rounded-lg object-cover" />
+    <footer className="bg-gray-50 border-t border-gray-200 mt-20">
+      <div className="max-w-7xl mx-auto px-6 md:px-8 py-12">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+          {/* Brand */}
+          <div className="col-span-1">
+            <div className="flex items-center gap-3 mb-4">
+              <img src="/logo.jpeg" alt="Logo" className="w-10 h-10 rounded-lg object-cover" />
+              <div>
+                <div className="text-lg font-black tracking-wider text-gray-900">SUPRAVERTEX</div>
+                <div className="text-[10px] font-semibold tracking-[3px] text-primary">PROJECTS</div>
+              </div>
+            </div>
+            <p className="text-sm text-gray-600">
+              Engineering the future with scalable tech solutions.
+            </p>
           </div>
 
-          {/* Social Icons */}
-          <div className="flex items-center gap-5">
-            <SocialIcon
-              icon={FaLinkedin}
-              onClick={() => onSocialTap('https://linkedin.com')}
-            />
-            <SocialIcon
-              icon={FaGithub}
-              onClick={() => onSocialTap('https://github.com')}
-            />
-            <SocialIcon
-              icon={FaInstagram}
-              onClick={() => onSocialTap('https://instagram.com')}
-            />
+          {/* Quick Links */}
+          <div>
+            <h3 className="font-bold text-gray-900 mb-4">Quick Links</h3>
+            <ul className="space-y-2">
+              <li><Link to="/" className="text-sm text-gray-600 hover:text-primary">Home</Link></li>
+              <li><Link to="/services" className="text-sm text-gray-600 hover:text-primary">Services</Link></li>
+              <li><Link to="/projects" className="text-sm text-gray-600 hover:text-primary">Projects</Link></li>
+              <li><Link to="/about" className="text-sm text-gray-600 hover:text-primary">About</Link></li>
+            </ul>
+          </div>
+
+          {/* Services */}
+          <div>
+            <h3 className="font-bold text-gray-900 mb-4">Services</h3>
+            <ul className="space-y-2">
+              <li className="text-sm text-gray-600">Web Development</li>
+              <li className="text-sm text-gray-600">Full Stack</li>
+              <li className="text-sm text-gray-600">AI & ML</li>
+              <li className="text-sm text-gray-600">Mobile Apps</li>
+            </ul>
+          </div>
+
+          {/* Contact */}
+          <div>
+            <h3 className="font-bold text-gray-900 mb-4">Contact</h3>
+            <ul className="space-y-3">
+              <li className="flex items-center gap-2 text-sm text-gray-600">
+                <FaPhone className="text-primary" />
+                +91 81470 70249
+              </li>
+              <li className="flex items-center gap-2 text-sm text-gray-600">
+                <FaPhone className="text-primary" />
+                +91 91108 55363
+              </li>
+              <li className="flex items-center gap-2 text-sm text-gray-600">
+                <FaEnvelope className="text-primary" />
+                info@supravertex.com
+              </li>
+            </ul>
           </div>
         </div>
 
-        <p className="text-center text-sm text-gray-500">
-          © 2026 Supravertex Projects. All Rights Reserved.
-        </p>
+        {/* Bottom Bar */}
+        <div className="border-t border-gray-200 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+          <p className="text-sm text-gray-500">
+            © 2026 Supravertex Projects. All Rights Reserved.
+          </p>
+
+          {/* Social Icons */}
+          <div className="flex items-center gap-4">
+            <button
+              onClick={() => openUrl('https://linkedin.com')}
+              className="text-gray-600 hover:text-primary transition-colors"
+            >
+              <FaLinkedin size={20} />
+            </button>
+            <button
+              onClick={() => openUrl('https://github.com')}
+              className="text-gray-600 hover:text-primary transition-colors"
+            >
+              <FaGithub size={20} />
+            </button>
+            <button
+              onClick={() => openUrl('https://instagram.com')}
+              className="text-gray-600 hover:text-primary transition-colors"
+            >
+              <FaInstagram size={20} />
+            </button>
+          </div>
+        </div>
       </div>
-    </div>
-  )
-}
-
-interface SocialIconProps {
-  icon: React.ComponentType<{ className?: string; size?: number }>
-  onClick: () => void
-}
-
-const SocialIcon = ({ icon: Icon, onClick }: SocialIconProps) => {
-  return (
-    <button
-      onClick={onClick}
-      className="text-gray-600 hover:text-primary transition-colors p-2"
-    >
-      <Icon size={20} />
-    </button>
+    </footer>
   )
 }
 
