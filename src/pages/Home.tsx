@@ -120,20 +120,20 @@ const Home = () => {
 
           <div className="grid md:grid-cols-3 gap-8">
             <ProjectCard
-              title="AgroGuard AI"
-              description="AI-powered crop disease detection system using computer vision and deep learning."
-              tech={['Python', 'TensorFlow', 'React']}
+              title="Smart Hire ATS"
+              description="AI-powered recruitment system with automated resume screening and candidate ranking."
+              tech={['Python', 'NLP', 'React']}
               icon={FaBrain}
             />
             <ProjectCard
-              title="Resume Analyzer"
-              description="Automated resume screening platform with NLP-based candidate matching."
-              tech={['Python', 'NLP', 'Flask']}
-              icon={FaCode}
+              title="LegalRisk AI"
+              description="Intelligent legal risk assessment platform for contract analysis and compliance."
+              tech={['Python', 'AI', 'React']}
+              icon={FaBrain}
             />
             <ProjectCard
-              title="E-Commerce Platform"
-              description="Full-stack online marketplace with payment integration and real-time inventory."
+              title="ShopKart"
+              description="Full-featured e-commerce platform with payment integration and order management."
               tech={['React', 'Node.js', 'MongoDB']}
               icon={FaMobileAlt}
             />
