@@ -1,4 +1,3 @@
-import { motion } from 'framer-motion'
 import { FaCode, FaLayerGroup, FaBrain, FaMobileAlt, FaShieldAlt, FaCloudUploadAlt } from 'react-icons/fa'
 import SectionHeader from './SectionHeader'
 import ServiceCard from './ServiceCard'

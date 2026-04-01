@@ -67,9 +67,9 @@ const BenefitPoint = ({ icon: Icon, title, desc, color }: BenefitPointProps) => 
     >
       <div
         className="w-20 h-20 rounded-full flex items-center justify-center mb-5"
-        style={{ backgroundColor: `${color}1A` }}
+        style={{ backgroundColor: `${color}1A`, color }}
       >
-        <Icon className="text-[40px]" style={{ color }} size={40} />
+        <Icon size={40} />
       </div>
       <h3 className="text-lg font-bold text-gray-900 mb-2">{title}</h3>
       <p className="text-sm text-gray-600 leading-relaxed">{desc}</p>
