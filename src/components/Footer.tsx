@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { FaLinkedin, FaGithub, FaInstagram, FaPhone, FaEnvelope } from 'react-icons/fa'
+import { FaLinkedin, FaFacebook, FaInstagram, FaPhone, FaEnvelope } from 'react-icons/fa'
 
 const Footer = () => {
   const openUrl = (url: string) => {
@@ -60,7 +60,7 @@ const Footer = () => {
               </li>
               <li className="flex items-center gap-2 text-sm text-gray-600">
                 <FaEnvelope className="text-primary" />
-                info@supravertex.com
+                supravertex@gmail.com
               </li>
             </ul>
           </div>
@@ -81,13 +81,13 @@ const Footer = () => {
               <FaLinkedin size={20} />
             </button>
             <button
-              onClick={() => openUrl('https://github.com')}
+              onClick={() => openUrl('https://www.facebook.com/share/1B8wFibkc4/')}
               className="text-gray-600 hover:text-primary transition-colors"
             >
-              <FaGithub size={20} />
+              <FaFacebook size={20} />
             </button>
             <button
-              onClick={() => openUrl('https://instagram.com')}
+              onClick={() => openUrl('https://www.instagram.com/supravertex/')}
               className="text-gray-600 hover:text-primary transition-colors"
             >
               <FaInstagram size={20} />

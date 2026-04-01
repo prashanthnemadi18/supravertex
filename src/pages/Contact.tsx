@@ -1,6 +1,5 @@
 import { useState } from 'react'
-import { motion } from 'framer-motion'
-import { FaPhone, FaEnvelope, FaMapMarkerAlt, FaLinkedin, FaGithub, FaInstagram, FaWhatsapp } from 'react-icons/fa'
+import { FaPhone, FaEnvelope, FaMapMarkerAlt, FaLinkedin, FaFacebook, FaInstagram, FaWhatsapp } from 'react-icons/fa'
 
 const Contact = () => {
   const [formData, setFormData] = useState({
@@ -12,9 +11,20 @@ const Contact = () => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
-    // Handle form submission
-    console.log('Form submitted:', formData)
-    alert('Thank you for your message! We will get back to you soon.')
+    
+    // Create mailto link with form data
+    const subject = encodeURIComponent(`Contact Form: Message from ${formData.name}`)
+    const body = encodeURIComponent(
+      `Name: ${formData.name}\n` +
+      `Email: ${formData.email}\n` +
+      `Phone: ${formData.phone || 'Not provided'}\n\n` +
+      `Message:\n${formData.message}`
+    )
+    
+    // Open default email client
+    window.location.href = `mailto:supravertex@gmail.com?subject=${subject}&body=${body}`
+    
+    // Reset form
     setFormData({ name: '', email: '', phone: '', message: '' })
   }
 
@@ -26,35 +36,25 @@ const Contact = () => {
   }
 
   return (
-    <div className="pt-32 pb-20">
-      <div className="max-w-7xl mx-auto px-6 md:px-8">
+    <div className="pt-28 pb-16">
+      <div className="max-w-6xl mx-auto px-6">
         {/* Header */}
-        <motion.div
-          className="text-center mb-16"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-        >
-          <p className="text-sm font-extrabold tracking-[4px] text-primary mb-4">GET IN TOUCH</p>
-          <h1 className="text-4xl sm:text-5xl md:text-6xl font-black text-gray-900 mb-6">
+        <div className="mb-12">
+          <h1 className="text-4xl md:text-5xl font-bold text-slate-900 mb-3">
             Contact Us
           </h1>
-          <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-            Have a project in mind? Let's discuss how we can help bring your ideas to life
+          <p className="text-lg text-slate-600">
+            Have a project in mind? Let's discuss how we can help
           </p>
-        </motion.div>
+        </div>
 
-        <div className="grid lg:grid-cols-2 gap-12">
+        <div className="grid lg:grid-cols-2 gap-10">
           {/* Contact Form */}
-          <motion.div
-            className="bg-white rounded-3xl p-8 md:p-10 border border-gray-200 shadow-lg"
-            initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: 0.2 }}
-          >
-            <h2 className="text-2xl font-black text-gray-900 mb-6">Send us a Message</h2>
-            <form onSubmit={handleSubmit} className="space-y-6">
+          <div className="bg-white rounded-lg p-7 md:p-8 border border-slate-200">
+            <h2 className="text-2xl font-bold text-slate-900 mb-6">Send a Message</h2>
+            <form onSubmit={handleSubmit} className="space-y-5">
               <div>
-                <label htmlFor="name" className="block text-sm font-bold text-gray-900 mb-2">
+                <label htmlFor="name" className="block text-sm font-medium text-slate-900 mb-2">
                   Your Name *
                 </label>
                 <input
@@ -64,13 +64,13 @@ const Contact = () => {
                   value={formData.name}
                   onChange={handleChange}
                   required
-                  className="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all"
+                  className="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 outline-none transition-all"
                   placeholder="John Doe"
                 />
               </div>
 
               <div>
-                <label htmlFor="email" className="block text-sm font-bold text-gray-900 mb-2">
+                <label htmlFor="email" className="block text-sm font-medium text-slate-900 mb-2">
                   Email Address *
                 </label>
                 <input
@@ -80,13 +80,13 @@ const Contact = () => {
                   value={formData.email}
                   onChange={handleChange}
                   required
-                  className="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all"
+                  className="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 outline-none transition-all"
                   placeholder="john@example.com"
                 />
               </div>
 
               <div>
-                <label htmlFor="phone" className="block text-sm font-bold text-gray-900 mb-2">
+                <label htmlFor="phone" className="block text-sm font-medium text-slate-900 mb-2">
                   Phone Number
                 </label>
                 <input
@@ -95,13 +95,13 @@ const Contact = () => {
                   name="phone"
                   value={formData.phone}
                   onChange={handleChange}
-                  className="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all"
+                  className="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 outline-none transition-all"
                   placeholder="+91 12345 67890"
                 />
               </div>
 
               <div>
-                <label htmlFor="message" className="block text-sm font-bold text-gray-900 mb-2">
+                <label htmlFor="message" className="block text-sm font-medium text-slate-900 mb-2">
                   Your Message *
                 </label>
                 <textarea
@@ -111,61 +111,52 @@ const Contact = () => {
                   onChange={handleChange}
                   required
                   rows={5}
-                  className="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all resize-none"
+                  className="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 outline-none transition-all resize-none"
                   placeholder="Tell us about your project..."
                 />
               </div>
 
               <button
                 type="submit"
-                className="w-full bg-primary text-white py-4 rounded-xl font-bold text-lg hover:bg-primary-dark transition-all hover:scale-[1.02] shadow-lg"
+                className="w-full bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors"
               >
                 Send Message
               </button>
             </form>
-          </motion.div>
+          </div>
 
           {/* Contact Info */}
-          <motion.div
-            className="space-y-8"
-            initial={{ opacity: 0, x: 20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: 0.4 }}
-          >
+          <div className="space-y-6">
             {/* Contact Cards */}
-            <div className="bg-gradient-to-br from-primary/5 to-secondary/5 rounded-3xl p-8 border border-primary/20">
-              <h2 className="text-2xl font-black text-gray-900 mb-6">Contact Information</h2>
+            <div className="bg-slate-50 rounded-lg p-7 border border-slate-200">
+              <h2 className="text-xl font-bold text-slate-900 mb-5">Contact Information</h2>
               
-              <div className="space-y-6">
+              <div className="space-y-5">
                 <ContactInfoItem
                   icon={FaPhone}
-                  title="Phone Numbers"
+                  title="Phone"
                   details={['+91 81470 70249', '+91 91108 55363']}
-                  color="#6366F1"
                 />
                 <ContactInfoItem
                   icon={FaEnvelope}
                   title="Email"
-                  details={['info@supravertex.com', 'support@supravertex.com']}
-                  color="#06B6D4"
+                  details={['supravertex@gmail.com']}
                 />
                 <ContactInfoItem
                   icon={FaMapMarkerAlt}
                   title="Location"
                   details={['Bangalore, Karnataka', 'India']}
-                  color="#8B5CF6"
                 />
               </div>
             </div>
 
             {/* Quick Contact */}
-            <div className="bg-white rounded-3xl p-8 border border-gray-200 shadow-lg">
-              <h3 className="text-xl font-black text-gray-900 mb-6">Quick Contact</h3>
-              <div className="grid grid-cols-2 gap-4">
+            <div className="bg-white rounded-lg p-7 border border-slate-200">
+              <h3 className="text-lg font-bold text-slate-900 mb-4">Quick Contact</h3>
+              <div className="grid grid-cols-2 gap-3">
                 <QuickContactButton
                   icon={FaWhatsapp}
                   label="WhatsApp"
-                  color="#25D366"
                   onClick={() => {
                     const msg = 'Hello! I would like to inquire about your services.'
                     window.open(`https://wa.me/918147070249?text=${encodeURIComponent(msg)}`, '_blank')
@@ -174,34 +165,30 @@ const Contact = () => {
                 <QuickContactButton
                   icon={FaPhone}
                   label="Call Now"
-                  color="#6366F1"
                   onClick={() => window.open('tel:+918147070249')}
                 />
               </div>
             </div>
 
             {/* Social Links */}
-            <div className="bg-white rounded-3xl p-8 border border-gray-200 shadow-lg">
-              <h3 className="text-xl font-black text-gray-900 mb-6">Follow Us</h3>
-              <div className="flex gap-4">
+            <div className="bg-white rounded-lg p-7 border border-slate-200">
+              <h3 className="text-lg font-bold text-slate-900 mb-4">Follow Us</h3>
+              <div className="flex gap-3">
                 <SocialButton
                   icon={FaLinkedin}
-                  color="#0A66C2"
                   onClick={() => window.open('https://linkedin.com', '_blank')}
                 />
                 <SocialButton
-                  icon={FaGithub}
-                  color="#181717"
-                  onClick={() => window.open('https://github.com', '_blank')}
+                  icon={FaFacebook}
+                  onClick={() => window.open('https://www.facebook.com/share/1B8wFibkc4/', '_blank')}
                 />
                 <SocialButton
                   icon={FaInstagram}
-                  color="#E4405F"
-                  onClick={() => window.open('https://instagram.com', '_blank')}
+                  onClick={() => window.open('https://www.instagram.com/supravertex/', '_blank')}
                 />
               </div>
             </div>
-          </motion.div>
+          </div>
         </div>
       </div>
     </div>
@@ -212,21 +199,19 @@ interface ContactInfoItemProps {
   icon: React.ComponentType<{ size?: number }>
   title: string
   details: string[]
-  color: string
 }
 
-const ContactInfoItem = ({ icon: Icon, title, details, color }: ContactInfoItemProps) => (
-  <div className="flex gap-4">
-    <div
-      className="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0"
-      style={{ backgroundColor: `${color}15`, color }}
-    >
-      <Icon size={20} />
+const ContactInfoItem = ({ icon: Icon, title, details }: ContactInfoItemProps) => (
+  <div className="flex gap-3">
+    <div className="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center flex-shrink-0">
+      <div className="text-blue-600">
+        <Icon size={18} />
+      </div>
     </div>
     <div>
-      <h4 className="font-bold text-gray-900 mb-1">{title}</h4>
+      <h4 className="font-medium text-slate-900 mb-1">{title}</h4>
       {details.map((detail, index) => (
-        <p key={index} className="text-sm text-gray-600">
+        <p key={index} className="text-sm text-slate-600">
           {detail}
         </p>
       ))}
@@ -237,20 +222,18 @@ const ContactInfoItem = ({ icon: Icon, title, details, color }: ContactInfoItemP
 interface QuickContactButtonProps {
   icon: React.ComponentType<{ size?: number }>
   label: string
-  color: string
   onClick: () => void
 }
 
-const QuickContactButton = ({ icon: Icon, label, color, onClick }: QuickContactButtonProps) => (
+const QuickContactButton = ({ icon: Icon, label, onClick }: QuickContactButtonProps) => (
   <button
     onClick={onClick}
-    className="flex flex-col items-center gap-2 p-4 rounded-xl border-2 transition-all hover:scale-105"
-    style={{ borderColor: `${color}30`, backgroundColor: `${color}08` }}
+    className="flex flex-col items-center gap-2 p-4 rounded-lg border border-slate-200 hover:border-blue-600 hover:bg-blue-50 transition-all"
   >
-    <div style={{ color }}>
-      <Icon size={24} />
+    <div className="text-blue-600">
+      <Icon size={22} />
     </div>
-    <span className="text-sm font-bold" style={{ color }}>
+    <span className="text-sm font-medium text-slate-900">
       {label}
     </span>
   </button>
@@ -258,18 +241,16 @@ const QuickContactButton = ({ icon: Icon, label, color, onClick }: QuickContactB
 
 interface SocialButtonProps {
   icon: React.ComponentType<{ size?: number }>
-  color: string
   onClick: () => void
 }
 
-const SocialButton = ({ icon: Icon, color, onClick }: SocialButtonProps) => (
+const SocialButton = ({ icon: Icon, onClick }: SocialButtonProps) => (
   <button
     onClick={onClick}
-    className="w-14 h-14 rounded-xl flex items-center justify-center transition-all hover:scale-110"
-    style={{ backgroundColor: `${color}15` }}
+    className="w-12 h-12 bg-slate-100 rounded-lg flex items-center justify-center hover:bg-blue-100 transition-colors"
   >
-    <div style={{ color }}>
-      <Icon size={24} />
+    <div className="text-slate-700 hover:text-blue-600">
+      <Icon size={20} />
     </div>
   </button>
 )
