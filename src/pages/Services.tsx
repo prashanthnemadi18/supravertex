@@ -1,4 +1,3 @@
-import { motion } from 'framer-motion'
 import { FaCode, FaLayerGroup, FaBrain, FaMobileAlt, FaShieldAlt, FaChartLine, FaCheck } from 'react-icons/fa'
 
 const services = [
@@ -54,22 +53,18 @@ const services = [
 
 const Services = () => {
   return (
-    <div className="pt-32 pb-20">
+    <div className="pt-24 pb-16">
       <div className="max-w-7xl mx-auto px-6 md:px-8">
         {/* Header */}
-        <motion.div
-          className="text-center mb-16"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-        >
-          <p className="text-sm font-extrabold tracking-[4px] text-primary mb-4">OUR SERVICES</p>
-          <h1 className="text-4xl sm:text-5xl md:text-6xl font-black text-gray-900 mb-6">
+        <div className="text-center mb-12">
+          <p className="text-sm font-bold text-primary mb-2">OUR SERVICES</p>
+          <h1 className="text-4xl sm:text-5xl font-bold text-gray-900 mb-4">
             What We Offer
           </h1>
-          <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+          <p className="text-gray-600 max-w-2xl mx-auto">
             Comprehensive technology solutions tailored to your business needs
           </p>
-        </motion.div>
+        </div>
 
         {/* Services Grid */}
         <div className="space-y-12">
@@ -92,40 +87,30 @@ interface ServiceCardProps {
   index: number
 }
 
-const ServiceCard = ({ icon: Icon, title, description, tech, features, gradient, index }: ServiceCardProps) => {
+const ServiceCard = ({ icon: Icon, title, description, tech, features, gradient }: ServiceCardProps) => {
   return (
-    <motion.div
-      className="bg-white rounded-3xl border border-gray-200 shadow-lg hover:shadow-2xl transition-all overflow-hidden"
-      initial={{ opacity: 0, y: 30 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ delay: index * 0.1 }}
-    >
-      <div className="grid md:grid-cols-2 gap-8 p-8 md:p-10">
+    <div className="bg-white rounded-xl border border-gray-200 hover:border-primary hover:shadow-lg transition-all overflow-hidden">
+      <div className="grid md:grid-cols-2 gap-6 p-6 md:p-8">
         {/* Left Side */}
         <div>
           <div
-            className="w-20 h-20 rounded-2xl flex items-center justify-center mb-6"
+            className="w-16 h-16 rounded-lg flex items-center justify-center mb-4"
             style={{ background: `linear-gradient(135deg, ${gradient[0]}, ${gradient[1]})` }}
           >
-            <Icon className="text-white" size={36} />
+            <Icon className="text-white" size={28} />
           </div>
           
-          <h2 className="text-3xl font-black text-gray-900 mb-4">{title}</h2>
-          <p className="text-gray-600 mb-6 leading-relaxed">{description}</p>
+          <h2 className="text-2xl font-bold text-gray-900 mb-3">{title}</h2>
+          <p className="text-gray-600 mb-4 leading-relaxed">{description}</p>
 
           {/* Tech Stack */}
-          <div className="mb-6">
-            <h3 className="text-sm font-bold text-gray-900 mb-3 uppercase tracking-wider">Tech Stack</h3>
+          <div className="mb-4">
+            <h3 className="text-sm font-bold text-gray-900 mb-2">Tech Stack</h3>
             <div className="flex flex-wrap gap-2">
               {tech.map((t) => (
                 <span
                   key={t}
-                  className="text-xs px-3 py-1.5 rounded-full font-semibold"
-                  style={{
-                    backgroundColor: `${gradient[0]}15`,
-                    color: gradient[0],
-                  }}
+                  className="text-xs px-2 py-1 rounded font-medium bg-gray-100 text-gray-700"
                 >
                   {t}
                 </span>
@@ -136,23 +121,20 @@ const ServiceCard = ({ icon: Icon, title, description, tech, features, gradient,
 
         {/* Right Side - Features */}
         <div className="flex flex-col justify-center">
-          <h3 className="text-sm font-bold text-gray-900 mb-4 uppercase tracking-wider">Features</h3>
-          <ul className="space-y-3">
+          <h3 className="text-sm font-bold text-gray-900 mb-3">Features</h3>
+          <ul className="space-y-2">
             {features.map((feature) => (
-              <li key={feature} className="flex items-start gap-3">
-                <div
-                  className="w-6 h-6 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5"
-                  style={{ backgroundColor: `${gradient[0]}20` }}
-                >
-                  <FaCheck size={12} style={{ color: gradient[0] }} />
+              <li key={feature} className="flex items-start gap-2">
+                <div className="w-5 h-5 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                  <FaCheck size={10} className="text-primary" />
                 </div>
-                <span className="text-gray-700">{feature}</span>
+                <span className="text-sm text-gray-700">{feature}</span>
               </li>
             ))}
           </ul>
         </div>
       </div>
-    </motion.div>
+    </div>
   )
 }
 
