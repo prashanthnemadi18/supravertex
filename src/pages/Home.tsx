@@ -5,34 +5,34 @@ const Home = () => {
   return (
     <div className="bg-white">
       {/* Hero Section */}
-      <section className="pt-28 pb-16 bg-gradient-to-b from-slate-50 to-white">
-        <div className="max-w-6xl mx-auto px-6">
+      <section className="pt-24 sm:pt-28 pb-12 sm:pb-16 bg-gradient-to-b from-slate-50 to-white">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6">
           <div className="max-w-3xl">
-            <div className="inline-block bg-blue-50 text-blue-700 px-4 py-2 rounded-lg text-sm font-medium mb-6">
+            <div className="inline-block bg-blue-50 text-blue-700 px-3 sm:px-4 py-1.5 sm:py-2 rounded-lg text-xs sm:text-sm font-medium mb-4 sm:mb-6">
               <FaCheckCircle className="inline mr-2" size={14} />
               Professional Tech Solutions
             </div>
 
-            <h1 className="text-5xl md:text-6xl font-bold text-slate-900 mb-6 leading-tight">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-slate-900 mb-4 sm:mb-6 leading-tight">
               Build Your Next
               <span className="text-blue-600"> Digital Product</span>
             </h1>
 
-            <p className="text-xl text-slate-600 mb-8 leading-relaxed">
+            <p className="text-base sm:text-lg md:text-xl text-slate-600 mb-6 sm:mb-8 leading-relaxed max-w-2xl">
               We help startups and businesses build scalable web applications, mobile apps, and AI-powered solutions with clean code and modern technology.
             </p>
 
-            <div className="flex flex-wrap gap-4">
+            <div className="flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4">
               <Link 
                 to="/contact" 
-                className="bg-blue-600 text-white px-7 py-3.5 rounded-lg font-medium hover:bg-blue-700 transition-colors inline-flex items-center gap-2"
+                className="bg-blue-600 text-white px-6 sm:px-7 py-3 sm:py-3.5 rounded-lg font-medium hover:bg-blue-700 transition-colors inline-flex items-center justify-center gap-2 text-center"
               >
                 Get Started
                 <FaArrowRight size={14} />
               </Link>
               <Link 
                 to="/projects" 
-                className="border-2 border-slate-300 text-slate-700 px-7 py-3.5 rounded-lg font-medium hover:border-blue-600 hover:text-blue-600 transition-colors"
+                className="border-2 border-slate-300 text-slate-700 px-6 sm:px-7 py-3 sm:py-3.5 rounded-lg font-medium hover:border-blue-600 hover:text-blue-600 transition-colors text-center"
               >
                 View Projects
               </Link>
@@ -42,16 +42,16 @@ const Home = () => {
       </section>
 
       {/* Services Section */}
-      <section className="py-16 bg-white">
-        <div className="max-w-6xl mx-auto px-6">
-          <div className="mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-3">Our Services</h2>
-            <p className="text-lg text-slate-600">
+      <section className="py-12 sm:py-16 bg-white">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6">
+          <div className="mb-8 sm:mb-12">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-slate-900 mb-2 sm:mb-3">Our Services</h2>
+            <p className="text-base sm:text-lg text-slate-600">
               End-to-end technology solutions for modern businesses
             </p>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6">
             <ServiceCard
               icon={FaCode}
               title="Web Development"
@@ -79,16 +79,16 @@ const Home = () => {
       </section>
 
       {/* Why Choose Us */}
-      <section className="py-16 bg-slate-50">
-        <div className="max-w-6xl mx-auto px-6">
-          <div className="mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-3">Why Choose Us</h2>
-            <p className="text-lg text-slate-600">
+      <section className="py-12 sm:py-16 bg-slate-50">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6">
+          <div className="mb-8 sm:mb-12">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-slate-900 mb-2 sm:mb-3">Why Choose Us</h2>
+            <p className="text-base sm:text-lg text-slate-600">
               We deliver quality solutions that drive results
             </p>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 sm:gap-8">
             <FeatureCard
               icon={FaRocket}
               title="Fast Delivery"
@@ -109,16 +109,16 @@ const Home = () => {
       </section>
 
       {/* Featured Projects */}
-      <section className="py-16 bg-white">
-        <div className="max-w-6xl mx-auto px-6">
-          <div className="mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-3">Featured Projects</h2>
-            <p className="text-lg text-slate-600">
+      <section className="py-12 sm:py-16 bg-white">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6">
+          <div className="mb-8 sm:mb-12">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-slate-900 mb-2 sm:mb-3">Featured Projects</h2>
+            <p className="text-base sm:text-lg text-slate-600">
               Recent work we're proud of
             </p>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6">
             <ProjectCard
               title="Smart Hire ATS"
               description="AI-powered recruitment system with automated resume screening."
@@ -145,18 +145,49 @@ const Home = () => {
         </div>
       </section>
 
+      {/* About Section */}
+      <section className="py-12 sm:py-16 bg-slate-50">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6">
+          <div className="max-w-4xl mx-auto">
+            <div className="text-center mb-6 sm:mb-8">
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-slate-900 mb-3 sm:mb-4">
+                About Supravertex
+              </h2>
+            </div>
+            
+            <div className="bg-white rounded-lg p-5 sm:p-6 md:p-8 lg:p-10 border border-slate-200">
+              <p className="text-sm sm:text-base md:text-lg text-slate-600 mb-3 sm:mb-4 leading-relaxed">
+                We're a student-led startup building scalable technology solutions. What started as college projects evolved into real solutions for real clients.
+              </p>
+              <p className="text-sm sm:text-base md:text-lg text-slate-600 mb-5 sm:mb-6 leading-relaxed">
+                Our team brings fresh perspectives and up-to-date knowledge of modern frameworks to deliver quality web apps, mobile applications, and AI-powered systems.
+              </p>
+              <div className="text-center">
+                <Link 
+                  to="/about" 
+                  className="inline-flex items-center gap-2 text-blue-600 font-medium hover:underline text-sm sm:text-base"
+                >
+                  Learn More About Us
+                  <FaArrowRight size={14} />
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* CTA Section */}
-      <section className="py-16 bg-blue-600">
-        <div className="max-w-4xl mx-auto px-6 text-center">
-          <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
+      <section className="py-12 sm:py-16 bg-blue-600">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white mb-3 sm:mb-4">
             Ready to Start Your Project?
           </h2>
-          <p className="text-xl text-blue-100 mb-8">
+          <p className="text-base sm:text-lg md:text-xl text-blue-100 mb-6 sm:mb-8">
             Let's discuss how we can help bring your ideas to life
           </p>
           <Link
             to="/contact"
-            className="inline-block bg-white text-blue-600 px-8 py-3.5 rounded-lg font-semibold hover:bg-blue-50 transition-colors"
+            className="inline-block bg-white text-blue-600 px-6 sm:px-8 py-3 sm:py-3.5 rounded-lg font-semibold hover:bg-blue-50 transition-colors"
           >
             Get in Touch
           </Link>

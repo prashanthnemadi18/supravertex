@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { FaPhone, FaEnvelope, FaMapMarkerAlt, FaLinkedin, FaFacebook, FaInstagram, FaWhatsapp } from 'react-icons/fa'
 
 const Contact = () => {
@@ -8,6 +8,10 @@ const Contact = () => {
     phone: '',
     message: '',
   })
+
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [])
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
@@ -36,22 +40,22 @@ const Contact = () => {
   }
 
   return (
-    <div className="pt-28 pb-16">
-      <div className="max-w-6xl mx-auto px-6">
+    <div className="pt-24 sm:pt-28 pb-12 sm:pb-16">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6">
         {/* Header */}
-        <div className="mb-12">
-          <h1 className="text-4xl md:text-5xl font-bold text-slate-900 mb-3">
+        <div className="mb-8 sm:mb-12">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-slate-900 mb-2 sm:mb-3">
             Contact Us
           </h1>
-          <p className="text-lg text-slate-600">
+          <p className="text-base sm:text-lg text-slate-600">
             Have a project in mind? Let's discuss how we can help
           </p>
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-10">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-10">
           {/* Contact Form */}
-          <div className="bg-white rounded-lg p-7 md:p-8 border border-slate-200">
-            <h2 className="text-2xl font-bold text-slate-900 mb-6">Send a Message</h2>
+          <div className="bg-white rounded-lg p-5 sm:p-6 md:p-7 lg:p-8 border border-slate-200">
+            <h2 className="text-xl sm:text-2xl font-bold text-slate-900 mb-5 sm:mb-6">Send a Message</h2>
             <form onSubmit={handleSubmit} className="space-y-5">
               <div>
                 <label htmlFor="name" className="block text-sm font-medium text-slate-900 mb-2">
@@ -126,10 +130,10 @@ const Contact = () => {
           </div>
 
           {/* Contact Info */}
-          <div className="space-y-6">
+          <div className="space-y-5 sm:space-y-6">
             {/* Contact Cards */}
-            <div className="bg-slate-50 rounded-lg p-7 border border-slate-200">
-              <h2 className="text-xl font-bold text-slate-900 mb-5">Contact Information</h2>
+            <div className="bg-slate-50 rounded-lg p-5 sm:p-6 md:p-7 border border-slate-200">
+              <h2 className="text-lg sm:text-xl font-bold text-slate-900 mb-4 sm:mb-5">Contact Information</h2>
               
               <div className="space-y-5">
                 <ContactInfoItem
@@ -151,9 +155,9 @@ const Contact = () => {
             </div>
 
             {/* Quick Contact */}
-            <div className="bg-white rounded-lg p-7 border border-slate-200">
-              <h3 className="text-lg font-bold text-slate-900 mb-4">Quick Contact</h3>
-              <div className="grid grid-cols-2 gap-3">
+            <div className="bg-white rounded-lg p-5 sm:p-6 md:p-7 border border-slate-200">
+              <h3 className="text-base sm:text-lg font-bold text-slate-900 mb-3 sm:mb-4">Quick Contact</h3>
+              <div className="grid grid-cols-2 gap-2 sm:gap-3">
                 <QuickContactButton
                   icon={FaWhatsapp}
                   label="WhatsApp"
@@ -171,9 +175,9 @@ const Contact = () => {
             </div>
 
             {/* Social Links */}
-            <div className="bg-white rounded-lg p-7 border border-slate-200">
-              <h3 className="text-lg font-bold text-slate-900 mb-4">Follow Us</h3>
-              <div className="flex gap-3">
+            <div className="bg-white rounded-lg p-5 sm:p-6 md:p-7 border border-slate-200">
+              <h3 className="text-base sm:text-lg font-bold text-slate-900 mb-3 sm:mb-4">Follow Us</h3>
+              <div className="flex gap-2 sm:gap-3">
                 <SocialButton
                   icon={FaLinkedin}
                   onClick={() => window.open('https://linkedin.com', '_blank')}

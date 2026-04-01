@@ -8,15 +8,15 @@ const Footer = () => {
 
   return (
     <footer className="bg-gray-50 border-t border-gray-200 mt-20">
-      <div className="max-w-7xl mx-auto px-6 md:px-8 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-8 py-8 sm:py-10 md:py-12">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8 mb-6 sm:mb-8">
           {/* Brand */}
           <div className="col-span-1">
-            <div className="flex items-center gap-3 mb-4">
-              <img src="/logo.jpeg" alt="Logo" className="w-10 h-10 rounded-lg object-cover" />
+            <div className="flex items-center gap-2 sm:gap-3 mb-3 sm:mb-4">
+              <img src="/logo.jpeg" alt="Logo" className="w-9 h-9 sm:w-10 sm:h-10 rounded-lg object-cover" />
               <div>
-                <div className="text-lg font-black tracking-wider text-gray-900">SUPRAVERTEX</div>
-                <div className="text-[10px] font-semibold tracking-[3px] text-primary">PROJECTS</div>
+                <div className="text-base sm:text-lg font-black tracking-wider text-gray-900">SUPRAVERTEX</div>
+                <div className="text-[9px] sm:text-[10px] font-semibold tracking-[2px] sm:tracking-[3px] text-primary">PROJECTS</div>
               </div>
             </div>
             <p className="text-sm text-gray-600">
@@ -67,8 +67,8 @@ const Footer = () => {
         </div>
 
         {/* Bottom Bar */}
-        <div className="border-t border-gray-200 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-sm text-gray-500">
+        <div className="border-t border-gray-200 pt-6 sm:pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+          <p className="text-xs sm:text-sm text-gray-500 text-center md:text-left">
             © 2026 Supravertex Projects. All Rights Reserved.
           </p>
 

@@ -1,4 +1,6 @@
-import { FaCode, FaLayerGroup, FaBrain, FaMobileAlt, FaShieldAlt, FaChartLine, FaCheck } from 'react-icons/fa'
+import { useEffect } from 'react'
+import { useNavigate } from 'react-router-dom'
+import { FaCode, FaLayerGroup, FaBrain, FaMobileAlt, FaShieldAlt, FaChartLine, FaCheck, FaArrowLeft } from 'react-icons/fa'
 
 const services = [
   {
@@ -58,21 +60,36 @@ const services = [
 ]
 
 const Services = () => {
+  const navigate = useNavigate()
+
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [])
+
   return (
-    <div className="pt-28 pb-16">
-      <div className="max-w-6xl mx-auto px-6">
+    <div className="pt-24 sm:pt-28 pb-12 sm:pb-16">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6">
+        {/* Back Button */}
+        <button
+          onClick={() => navigate(-1)}
+          className="mb-4 sm:mb-6 inline-flex items-center gap-2 text-slate-600 hover:text-blue-600 transition-colors text-sm sm:text-base"
+        >
+          <FaArrowLeft size={16} />
+          <span className="font-medium">Back</span>
+        </button>
+
         {/* Header */}
-        <div className="mb-12">
-          <h1 className="text-4xl md:text-5xl font-bold text-slate-900 mb-3">
+        <div className="mb-8 sm:mb-12">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-slate-900 mb-2 sm:mb-3">
             Our Services
           </h1>
-          <p className="text-lg text-slate-600">
+          <p className="text-base sm:text-lg text-slate-600">
             Technology solutions for modern businesses
           </p>
         </div>
 
         {/* Services Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6">
           {services.map((service, index) => (
             <ServiceCard key={index} {...service} index={index} />
           ))}

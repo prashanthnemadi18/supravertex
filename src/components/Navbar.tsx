@@ -18,13 +18,13 @@ const Navbar = () => {
 
   return (
     <nav className="fixed top-0 left-0 right-0 bg-white border-b border-gray-200 z-50 shadow-sm">
-      <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 sm:py-4 flex items-center justify-between">
         {/* Logo and Brand */}
-        <Link to="/" className="flex items-center gap-3">
-          <img src="/logo.jpeg" alt="Logo" className="w-10 h-10 rounded-lg object-cover" />
+        <Link to="/" className="flex items-center gap-2 sm:gap-3">
+          <img src="/logo.jpeg" alt="Logo" className="w-9 h-9 sm:w-10 sm:h-10 rounded-lg object-cover" />
           <div className="flex flex-col">
-            <span className="text-base md:text-lg font-bold text-gray-900">SUPRAVERTEX</span>
-            <span className="text-[9px] md:text-[10px] font-medium tracking-[2px] text-primary">PROJECTS</span>
+            <span className="text-sm sm:text-base md:text-lg font-bold text-gray-900">SUPRAVERTEX</span>
+            <span className="text-[8px] sm:text-[9px] md:text-[10px] font-medium tracking-[2px] text-primary">PROJECTS</span>
           </div>
         </Link>
 

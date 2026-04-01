@@ -1,4 +1,6 @@
-import { FaArrowRight } from 'react-icons/fa'
+import { useEffect } from 'react'
+import { useNavigate } from 'react-router-dom'
+import { FaArrowRight, FaArrowLeft } from 'react-icons/fa'
 
 const projects = [
   {
@@ -12,7 +14,7 @@ const projects = [
       'Real-time analytics dashboard for hiring metrics'
     ],
     tech: ['Python', 'NLP', 'Machine Learning', 'Flask', 'React'],
-    category: 'AI & ML',
+    category: 'Full stack',
   },
   {
     name: 'LegalRisk AI Platform',
@@ -82,33 +84,48 @@ const projects = [
 ]
 
 const Projects = () => {
+  const navigate = useNavigate()
+
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [])
+
   return (
-    <div className="pt-28 pb-16">
-      <div className="max-w-6xl mx-auto px-6">
+    <div className="pt-24 sm:pt-28 pb-12 sm:pb-16">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6">
+        {/* Back Button */}
+        <button
+          onClick={() => navigate(-1)}
+          className="mb-4 sm:mb-6 inline-flex items-center gap-2 text-slate-600 hover:text-blue-600 transition-colors text-sm sm:text-base"
+        >
+          <FaArrowLeft size={16} />
+          <span className="font-medium">Back</span>
+        </button>
+
         {/* Header */}
-        <div className="mb-12">
-          <h1 className="text-4xl md:text-5xl font-bold text-slate-900 mb-3">
+        <div className="mb-8 sm:mb-12">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-slate-900 mb-2 sm:mb-3">
             Our Projects
           </h1>
-          <p className="text-lg text-slate-600">
+          <p className="text-base sm:text-lg text-slate-600">
             Recent work showcasing our expertise across different technologies
           </p>
         </div>
 
         {/* Projects Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6">
           {projects.map((project, index) => (
             <ProjectCard key={index} {...project} index={index} />
           ))}
         </div>
 
         {/* CTA */}
-        <div className="mt-16 text-center bg-blue-600 rounded-lg p-10">
-          <h2 className="text-3xl font-bold text-white mb-3">Have a Project in Mind?</h2>
-          <p className="text-blue-100 mb-6">Let's discuss how we can help bring your ideas to life</p>
+        <div className="mt-12 sm:mt-16 text-center bg-blue-600 rounded-lg p-8 sm:p-10">
+          <h2 className="text-2xl sm:text-3xl font-bold text-white mb-2 sm:mb-3">Have a Project in Mind?</h2>
+          <p className="text-sm sm:text-base text-blue-100 mb-5 sm:mb-6">Let's discuss how we can help bring your ideas to life</p>
           <a
             href="/contact"
-            className="inline-flex items-center gap-2 bg-white text-blue-600 px-7 py-3 rounded-lg font-semibold hover:bg-blue-50 transition-colors"
+            className="inline-flex items-center gap-2 bg-white text-blue-600 px-6 sm:px-7 py-2.5 sm:py-3 rounded-lg font-semibold hover:bg-blue-50 transition-colors text-sm sm:text-base"
           >
             Get in Touch
             <FaArrowRight size={14} />
