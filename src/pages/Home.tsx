@@ -1,218 +1,234 @@
 import { Link } from 'react-router-dom'
-import { FaCheckCircle, FaArrowRight, FaCode, FaBrain, FaMobileAlt, FaRocket, FaDollarSign, FaBolt } from 'react-icons/fa'
-import ModernBackdrop from '../components/ModernBackdrop'
+import { FaCheckCircle, FaArrowRight, FaCode, FaBrain, FaMobileAlt, FaRocket, FaDollarSign, FaClock } from 'react-icons/fa'
 
 const Home = () => {
   return (
-    <div className="relative">
-      <ModernBackdrop />
-      
-      <div className="relative z-10">
-        {/* Hero Section */}
-        <section className="pt-24 md:pt-32 pb-16">
-          <div className="max-w-7xl mx-auto px-6 md:px-8">
-            <div className="flex flex-col items-center text-center">
-              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-primary/30 bg-primary/5 mb-6">
-                <FaCheckCircle className="text-primary" size={14} />
-                <span className="text-xs font-semibold text-primary">ENGINEERING THE FUTURE</span>
-              </div>
-
-              <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold leading-tight mb-6 text-gray-900">
-                Scalable Tech Solutions
-              </h1>
-
-              <p className="text-base sm:text-lg text-gray-600 max-w-2xl mb-10 leading-relaxed">
-                We architect responsive web platforms, high-performance full-stack systems, and AI-integrated products designed to scale with your ambition.
-              </p>
-
-              <div className="flex flex-col sm:flex-row gap-4 items-center">
-                <Link to="/contact" className="bg-primary text-white px-8 py-3 rounded-lg font-semibold text-base flex items-center gap-2 hover:bg-primary-dark transition-colors">
-                  Get Started
-                  <FaArrowRight size={16} />
-                </Link>
-                <Link to="/contact" className="border-2 border-gray-300 text-gray-700 px-8 py-3 rounded-lg font-semibold text-base hover:border-primary hover:text-primary transition-colors">
-                  Contact Us
-                </Link>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Services Preview */}
-        <section className="py-16 bg-gray-50">
-          <div className="max-w-7xl mx-auto px-6 md:px-8">
-            <div className="text-center mb-12">
-              <p className="text-sm font-bold text-primary mb-2">OUR SERVICES</p>
-              <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-3">What We Offer</h2>
-              <p className="text-gray-600">Comprehensive tech solutions for your business</p>
+    <div className="bg-white">
+      {/* Hero Section */}
+      <section className="pt-32 pb-20 bg-gradient-to-b from-blue-50 to-white">
+        <div className="max-w-7xl mx-auto px-6 md:px-8">
+          <div className="max-w-3xl">
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-100 text-blue-700 mb-6">
+              <FaCheckCircle size={14} />
+              <span className="text-sm font-medium">Professional Tech Solutions</span>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              <ServicePreviewCard
-                icon={FaCode}
-                title="Web Development"
-                description="Responsive, SEO-friendly websites"
-              />
-              <ServicePreviewCard
-                icon={FaBrain}
-                title="AI & ML"
-                description="Intelligent automation solutions"
-              />
-              <ServicePreviewCard
-                icon={FaMobileAlt}
-                title="Mobile Apps"
-                description="Cross-platform native apps"
-              />
-            </div>
+            <h1 className="text-5xl md:text-6xl font-bold text-gray-900 mb-6 leading-tight">
+              Build Your Next
+              <span className="text-blue-600"> Digital Product</span>
+            </h1>
 
-            <div className="text-center mt-8">
-              <Link to="/services" className="inline-flex items-center gap-2 text-primary font-semibold hover:underline">
-                View All Services <FaArrowRight />
-              </Link>
-            </div>
-          </div>
-        </section>
+            <p className="text-xl text-gray-600 mb-8 leading-relaxed">
+              We help startups and businesses build scalable web applications, mobile apps, and AI-powered solutions with clean code and modern technology.
+            </p>
 
-        {/* Why Choose Us */}
-        <section className="py-16">
-          <div className="max-w-7xl mx-auto px-6 md:px-8">
-            <div className="text-center mb-12">
-              <p className="text-sm font-bold text-primary mb-2">WHY CHOOSE US</p>
-              <h2 className="text-3xl sm:text-4xl font-bold text-gray-900">Built for Excellence</h2>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              <WhyChooseCard
-                icon={FaBolt}
-                title="Clean Code"
-                description="Industry-standard practices and maintainable architecture"
-              />
-              <WhyChooseCard
-                icon={FaDollarSign}
-                title="Affordable Pricing"
-                description="Quality solutions that fit your budget"
-              />
-              <WhyChooseCard
-                icon={FaRocket}
-                title="Fast Delivery"
-                description="Agile development with quick turnaround times"
-              />
-            </div>
-          </div>
-        </section>
-
-        {/* Featured Projects */}
-        <section className="py-16 bg-gray-50">
-          <div className="max-w-7xl mx-auto px-6 md:px-8">
-            <div className="text-center mb-12">
-              <p className="text-sm font-bold text-primary mb-2">FEATURED WORK</p>
-              <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-3">Our Projects</h2>
-              <p className="text-gray-600">See what we've built</p>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              <FeaturedProjectCard
-                title="AgroGuard AI"
-                description="AI-powered agricultural monitoring system"
-                tech={['Python', 'TensorFlow', 'React']}
-              />
-              <FeaturedProjectCard
-                title="Resume Screening"
-                description="Automated resume analysis with ML"
-                tech={['Python', 'NLP', 'Flask']}
-              />
-              <FeaturedProjectCard
-                title="Portfolio Website"
-                description="Modern responsive portfolio platform"
-                tech={['React', 'TypeScript', 'Tailwind']}
-              />
-            </div>
-
-            <div className="text-center mt-8">
-              <Link to="/projects" className="inline-flex items-center gap-2 text-primary font-semibold hover:underline">
-                View All Projects <FaArrowRight />
-              </Link>
-            </div>
-          </div>
-        </section>
-
-        {/* CTA Section */}
-        <section className="py-16">
-          <div className="max-w-4xl mx-auto px-6 md:px-8">
-            <div className="bg-primary/5 border border-primary/20 rounded-2xl p-8 md:p-12 text-center">
-              <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">
-                Let's Build Your Idea
-              </h2>
-              <p className="text-gray-600 mb-8">
-                Ready to transform your vision into reality?
-              </p>
-              <Link
-                to="/contact"
-                className="inline-block bg-primary text-white px-8 py-3 rounded-lg font-semibold hover:bg-primary-dark transition-colors"
+            <div className="flex flex-wrap gap-4">
+              <Link 
+                to="/contact" 
+                className="inline-flex items-center gap-2 bg-blue-600 text-white px-6 py-3 rounded-lg font-medium hover:bg-blue-700 transition-colors"
               >
-                Start Your Project
+                Get Started
+                <FaArrowRight size={14} />
+              </Link>
+              <Link 
+                to="/projects" 
+                className="inline-flex items-center gap-2 border-2 border-gray-300 text-gray-700 px-6 py-3 rounded-lg font-medium hover:border-blue-600 hover:text-blue-600 transition-colors"
+              >
+                View Projects
               </Link>
             </div>
           </div>
-        </section>
-      </div>
+        </div>
+      </section>
+
+      {/* Services Section */}
+      <section className="py-20">
+        <div className="max-w-7xl mx-auto px-6 md:px-8">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Our Services</h2>
+            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+              End-to-end technology solutions for modern businesses
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-8">
+            <ServiceCard
+              icon={FaCode}
+              title="Web Development"
+              description="Responsive, fast, and SEO-optimized websites built with modern frameworks like React and Next.js."
+            />
+            <ServiceCard
+              icon={FaBrain}
+              title="AI & Machine Learning"
+              description="Intelligent automation, predictive analytics, and custom ML models tailored to your business needs."
+            />
+            <ServiceCard
+              icon={FaMobileAlt}
+              title="Mobile Applications"
+              description="Native and cross-platform mobile apps for iOS and Android with seamless user experiences."
+            />
+          </div>
+
+          <div className="text-center mt-10">
+            <Link to="/services" className="inline-flex items-center gap-2 text-blue-600 font-medium hover:underline">
+              View All Services
+              <FaArrowRight size={14} />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Why Choose Us */}
+      <section className="py-20 bg-gray-50">
+        <div className="max-w-7xl mx-auto px-6 md:px-8">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Why Choose Us</h2>
+            <p className="text-lg text-gray-600">
+              We deliver quality solutions that drive results
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-8">
+            <FeatureCard
+              icon={FaRocket}
+              title="Fast Delivery"
+              description="Agile development process with quick turnaround times and regular updates."
+            />
+            <FeatureCard
+              icon={FaDollarSign}
+              title="Affordable Pricing"
+              description="Transparent pricing with flexible packages that fit your budget and requirements."
+            />
+            <FeatureCard
+              icon={FaClock}
+              title="24/7 Support"
+              description="Dedicated support team available to help you whenever you need assistance."
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* Featured Projects */}
+      <section className="py-20">
+        <div className="max-w-7xl mx-auto px-6 md:px-8">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Featured Projects</h2>
+            <p className="text-lg text-gray-600">
+              Recent work we're proud of
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-8">
+            <ProjectCard
+              title="AgroGuard AI"
+              description="AI-powered crop disease detection system using computer vision and deep learning."
+              tech={['Python', 'TensorFlow', 'React']}
+              icon={FaBrain}
+            />
+            <ProjectCard
+              title="Resume Analyzer"
+              description="Automated resume screening platform with NLP-based candidate matching."
+              tech={['Python', 'NLP', 'Flask']}
+              icon={FaCode}
+            />
+            <ProjectCard
+              title="E-Commerce Platform"
+              description="Full-stack online marketplace with payment integration and real-time inventory."
+              tech={['React', 'Node.js', 'MongoDB']}
+              icon={FaMobileAlt}
+            />
+          </div>
+
+          <div className="text-center mt-10">
+            <Link to="/projects" className="inline-flex items-center gap-2 text-blue-600 font-medium hover:underline">
+              View All Projects
+              <FaArrowRight size={14} />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="py-20 bg-blue-600">
+        <div className="max-w-4xl mx-auto px-6 md:px-8 text-center">
+          <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
+            Ready to Start Your Project?
+          </h2>
+          <p className="text-xl text-blue-100 mb-8">
+            Let's discuss how we can help bring your ideas to life
+          </p>
+          <Link
+            to="/contact"
+            className="inline-block bg-white text-blue-600 px-8 py-3 rounded-lg font-semibold hover:bg-blue-50 transition-colors"
+          >
+            Get in Touch
+          </Link>
+        </div>
+      </section>
     </div>
   )
 }
 
-interface ServicePreviewCardProps {
-  icon: React.ComponentType<{ className?: string; size?: number }>
-  title: string
-  description: string
-}
-
-const ServicePreviewCard = ({ icon: Icon, title, description }: ServicePreviewCardProps) => (
-  <div className="bg-white p-6 rounded-xl border border-gray-200 hover:border-primary hover:shadow-md transition-all">
-    <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4">
-      <Icon className="text-primary" size={24} />
-    </div>
-    <h3 className="text-lg font-bold text-gray-900 mb-2">{title}</h3>
-    <p className="text-sm text-gray-600">{description}</p>
-  </div>
-)
-
-interface WhyChooseCardProps {
+interface ServiceCardProps {
   icon: React.ComponentType<{ size?: number }>
   title: string
   description: string
 }
 
-const WhyChooseCard = ({ icon: Icon, title, description }: WhyChooseCardProps) => (
-  <div className="text-center p-6">
-    <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
-      <div className="text-primary">
-        <Icon size={32} />
+const ServiceCard = ({ icon: Icon, title, description }: ServiceCardProps) => (
+  <div className="bg-white p-8 rounded-xl border border-gray-200 hover:border-blue-600 hover:shadow-lg transition-all">
+    <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4">
+      <div className="text-blue-600">
+        <Icon size={24} />
       </div>
     </div>
-    <h3 className="text-lg font-bold text-gray-900 mb-2">{title}</h3>
-    <p className="text-sm text-gray-600">{description}</p>
+    <h3 className="text-xl font-semibold text-gray-900 mb-3">{title}</h3>
+    <p className="text-gray-600 leading-relaxed">{description}</p>
   </div>
 )
 
-interface FeaturedProjectCardProps {
+interface FeatureCardProps {
+  icon: React.ComponentType<{ size?: number }>
+  title: string
+  description: string
+}
+
+const FeatureCard = ({ icon: Icon, title, description }: FeatureCardProps) => (
+  <div className="text-center">
+    <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+      <div className="text-blue-600">
+        <Icon size={28} />
+      </div>
+    </div>
+    <h3 className="text-xl font-semibold text-gray-900 mb-3">{title}</h3>
+    <p className="text-gray-600">{description}</p>
+  </div>
+)
+
+interface ProjectCardProps {
   title: string
   description: string
   tech: string[]
+  icon: React.ComponentType<{ size?: number }>
 }
 
-const FeaturedProjectCard = ({ title, description, tech }: FeaturedProjectCardProps) => (
-  <div className="bg-white p-6 rounded-xl border border-gray-200 hover:border-primary hover:shadow-md transition-all">
-    <div className="bg-gray-100 h-32 rounded-lg mb-4 flex items-center justify-center">
-      <span className="text-4xl">🚀</span>
+const ProjectCard = ({ title, description, tech, icon: Icon }: ProjectCardProps) => (
+  <div className="bg-white rounded-xl border border-gray-200 overflow-hidden hover:shadow-lg transition-all">
+    <div className="bg-gradient-to-br from-blue-50 to-blue-100 h-48 flex items-center justify-center">
+      <div className="text-blue-600">
+        <Icon size={64} />
+      </div>
     </div>
-    <h3 className="text-lg font-bold text-gray-900 mb-2">{title}</h3>
-    <p className="text-sm text-gray-600 mb-4">{description}</p>
-    <div className="flex flex-wrap gap-2">
-      {tech.map((t) => (
-        <span key={t} className="text-xs bg-gray-100 text-gray-700 px-2 py-1 rounded font-medium">
-          {t}
-        </span>
-      ))}
+    <div className="p-6">
+      <h3 className="text-xl font-semibold text-gray-900 mb-2">{title}</h3>
+      <p className="text-gray-600 mb-4 text-sm">{description}</p>
+      <div className="flex flex-wrap gap-2">
+        {tech.map((t) => (
+          <span key={t} className="text-xs bg-gray-100 text-gray-700 px-3 py-1 rounded-full font-medium">
+            {t}
+          </span>
+        ))}
+      </div>
     </div>
   </div>
 )

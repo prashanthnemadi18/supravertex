@@ -57,11 +57,10 @@ const Services = () => {
       <div className="max-w-7xl mx-auto px-6 md:px-8">
         {/* Header */}
         <div className="text-center mb-12">
-          <p className="text-sm font-bold text-primary mb-2">OUR SERVICES</p>
-          <h1 className="text-4xl sm:text-5xl font-bold text-gray-900 mb-4">
-            What We Offer
+          <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+            Our Services
           </h1>
-          <p className="text-gray-600 max-w-2xl mx-auto">
+          <p className="text-lg text-gray-600 max-w-2xl mx-auto">
             Comprehensive technology solutions tailored to your business needs
           </p>
         </div>
@@ -89,7 +88,7 @@ interface ServiceCardProps {
 
 const ServiceCard = ({ icon: Icon, title, description, tech, features, gradient }: ServiceCardProps) => {
   return (
-    <div className="bg-white rounded-xl border border-gray-200 hover:border-primary hover:shadow-lg transition-all overflow-hidden">
+    <div className="bg-white rounded-xl border border-gray-200 hover:border-blue-600 hover:shadow-lg transition-all overflow-hidden">
       <div className="grid md:grid-cols-2 gap-6 p-6 md:p-8">
         {/* Left Side */}
         <div>
@@ -105,7 +104,7 @@ const ServiceCard = ({ icon: Icon, title, description, tech, features, gradient 
 
           {/* Tech Stack */}
           <div className="mb-4">
-            <h3 className="text-sm font-bold text-gray-900 mb-2">Tech Stack</h3>
+            <h3 className="text-sm font-semibold text-gray-900 mb-2">Tech Stack</h3>
             <div className="flex flex-wrap gap-2">
               {tech.map((t) => (
                 <span
@@ -121,12 +120,12 @@ const ServiceCard = ({ icon: Icon, title, description, tech, features, gradient 
 
         {/* Right Side - Features */}
         <div className="flex flex-col justify-center">
-          <h3 className="text-sm font-bold text-gray-900 mb-3">Features</h3>
+          <h3 className="text-sm font-semibold text-gray-900 mb-3">Features</h3>
           <ul className="space-y-2">
             {features.map((feature) => (
               <li key={feature} className="flex items-start gap-2">
-                <div className="w-5 h-5 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0 mt-0.5">
-                  <FaCheck size={10} className="text-primary" />
+                <div className="w-5 h-5 rounded-full bg-blue-100 flex items-center justify-center flex-shrink-0 mt-0.5">
+                  <FaCheck size={10} className="text-blue-600" />
                 </div>
                 <span className="text-sm text-gray-700">{feature}</span>
               </li>
