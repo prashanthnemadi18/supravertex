@@ -163,7 +163,7 @@ const Contact = () => {
                   label="WhatsApp"
                   onClick={() => {
                     const msg = 'Hello! I would like to inquire about your services.'
-                    window.open(`https://wa.me/918147070249?text=${encodeURIComponent(msg)}`, '_blank')
+                    window.open(`https://wa.me/917090181028?text=${encodeURIComponent(msg)}`, '_blank')
                   }}
                 />
                 <QuickContactButton
