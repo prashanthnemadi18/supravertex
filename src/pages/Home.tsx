@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { FaCheckCircle, FaArrowRight, FaCode, FaBrain, FaMobileAlt, FaRocket, FaDollarSign, FaClock, FaBriefcase } from 'react-icons/fa'
+import { FaCheckCircle, FaArrowRight, FaCode, FaBrain, FaMobileAlt, FaRocket, FaDollarSign, FaClock } from 'react-icons/fa'
 
 const Home = () => {
   return (
@@ -197,15 +197,37 @@ const Home = () => {
   )
 }
 
-const ServiceCard = ({ icon: Icon, title, description }: { icon: any; title: string; description: string }) => (
-  <div className="bg-white p-6 rounded-lg border border-slate-200 hover:border-blue-600 hover:shadow-md transition-all">
-    <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4">
-      <Icon size={24} className="text-blue-600" />
+const ServiceCard = ({ icon: Icon, title, description }: { icon: any; title: string; description: string }) => {
+  const serviceImages: { [key: string]: string } = {
+    'Web Development': 'https://images.unsplash.com/photo-1547658719-da2b51169166?w=800&h=600&fit=crop&q=80',
+    'AI & Machine Learning': 'https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800&h=600&fit=crop&q=80',
+    'Mobile Applications': 'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=800&h=600&fit=crop&q=80'
+  }
+
+  return (
+    <div className="bg-white rounded-lg border border-slate-200 overflow-hidden hover:shadow-md transition-all">
+      <div className="relative h-40 overflow-hidden bg-gradient-to-br from-blue-50 to-slate-100">
+        <img 
+          src={serviceImages[title]} 
+          alt={title}
+          className="w-full h-full object-cover"
+          onError={(e) => {
+            e.currentTarget.style.display = 'none'
+          }}
+        />
+        <div className="absolute bottom-3 left-3">
+          <div className="w-12 h-12 bg-blue-600 rounded-lg flex items-center justify-center shadow-lg">
+            <Icon size={24} className="text-white" />
+          </div>
+        </div>
+      </div>
+      <div className="p-6">
+        <h3 className="text-xl font-semibold text-slate-900 mb-2">{title}</h3>
+        <p className="text-slate-600 leading-relaxed">{description}</p>
+      </div>
     </div>
-    <h3 className="text-xl font-semibold text-slate-900 mb-2">{title}</h3>
-    <p className="text-slate-600 leading-relaxed">{description}</p>
-  </div>
-)
+  )
+}
 
 const FeatureCard = ({ icon: Icon, title, description }: { icon: any; title: string; description: string }) => (
   <div className="text-center">
@@ -217,25 +239,38 @@ const FeatureCard = ({ icon: Icon, title, description }: { icon: any; title: str
   </div>
 )
 
-const ProjectCard = ({ title, description, tech }: { title: string; description: string; tech: string[] }) => (
-  <div className="bg-white rounded-lg border border-slate-200 overflow-hidden hover:shadow-md transition-all">
-    <div className="bg-gradient-to-br from-blue-50 to-slate-100 h-40 flex items-center justify-center">
-      <div className="w-16 h-16 bg-blue-600 rounded-lg flex items-center justify-center">
-        <FaBriefcase size={32} className="text-white" />
+const ProjectCard = ({ title, description, tech }: { title: string; description: string; tech: string[] }) => {
+  const projectImages: { [key: string]: string } = {
+    'Smart Hire ATS': 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=800&h=600&fit=crop&q=80',
+    'LegalRisk AI': 'https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=800&h=600&fit=crop&q=80',
+    'ShopKart': 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800&h=600&fit=crop&q=80'
+  }
+
+  return (
+    <div className="bg-white rounded-lg border border-slate-200 overflow-hidden hover:shadow-md transition-all">
+      <div className="relative h-40 overflow-hidden bg-gradient-to-br from-blue-50 to-slate-100">
+        <img 
+          src={projectImages[title]} 
+          alt={title}
+          className="w-full h-full object-cover"
+          onError={(e) => {
+            e.currentTarget.style.display = 'none'
+          }}
+        />
+      </div>
+      <div className="p-5">
+        <h3 className="text-lg font-semibold text-slate-900 mb-2">{title}</h3>
+        <p className="text-slate-600 mb-4 text-sm">{description}</p>
+        <div className="flex flex-wrap gap-2">
+          {tech.map((t) => (
+            <span key={t} className="text-xs bg-slate-100 text-slate-700 px-2.5 py-1 rounded font-medium">
+              {t}
+            </span>
+          ))}
+        </div>
       </div>
     </div>
-    <div className="p-5">
-      <h3 className="text-lg font-semibold text-slate-900 mb-2">{title}</h3>
-      <p className="text-slate-600 mb-4 text-sm">{description}</p>
-      <div className="flex flex-wrap gap-2">
-        {tech.map((t) => (
-          <span key={t} className="text-xs bg-slate-100 text-slate-700 px-2.5 py-1 rounded font-medium">
-            {t}
-          </span>
-        ))}
-      </div>
-    </div>
-  </div>
-)
+  )
+}
 
 export default Home

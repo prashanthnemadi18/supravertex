@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { FaLinkedin, FaFacebook, FaInstagram, FaPhone, FaEnvelope } from 'react-icons/fa'
+import { FaLinkedin, FaFacebook, FaInstagram, FaPhone, FaEnvelope, FaWhatsapp } from 'react-icons/fa'
 
 const Footer = () => {
   const openUrl = (url: string) => {
@@ -60,7 +60,7 @@ const Footer = () => {
               </li>
               <li className="flex items-center gap-2 text-sm text-gray-600">
                 <FaEnvelope className="text-primary" />
-                supravertex@gmail.com
+                supravertex18@gmail.com
               </li>
             </ul>
           </div>
@@ -77,20 +77,33 @@ const Footer = () => {
             <button
               onClick={() => openUrl('https://linkedin.com')}
               className="text-gray-600 hover:text-primary transition-colors"
+              title="LinkedIn"
             >
               <FaLinkedin size={20} />
             </button>
             <button
               onClick={() => openUrl('https://www.facebook.com/share/1B8wFibkc4/')}
               className="text-gray-600 hover:text-primary transition-colors"
+              title="Facebook"
             >
               <FaFacebook size={20} />
             </button>
             <button
               onClick={() => openUrl('https://www.instagram.com/supravertex/')}
               className="text-gray-600 hover:text-primary transition-colors"
+              title="Instagram"
             >
               <FaInstagram size={20} />
+            </button>
+            <button
+              onClick={() => {
+                const msg = 'Hello! I would like to inquire about your services.'
+                openUrl(`https://wa.me/918147070249?text=${encodeURIComponent(msg)}`)
+              }}
+              className="text-gray-600 hover:text-primary transition-colors"
+              title="WhatsApp"
+            >
+              <FaWhatsapp size={20} />
             </button>
           </div>
         </div>

@@ -13,23 +13,36 @@ const Contact = () => {
     window.scrollTo(0, 0)
   }, [])
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     
-    // Create mailto link with form data
-    const subject = encodeURIComponent(`Contact Form: Message from ${formData.name}`)
-    const body = encodeURIComponent(
-      `Name: ${formData.name}\n` +
-      `Email: ${formData.email}\n` +
-      `Phone: ${formData.phone || 'Not provided'}\n\n` +
-      `Message:\n${formData.message}`
-    )
-    
-    // Open default email client
-    window.location.href = `mailto:supravertex@gmail.com?subject=${subject}&body=${body}`
-    
-    // Reset form
-    setFormData({ name: '', email: '', phone: '', message: '' })
+    try {
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          access_key: '2075eb87-9347-46e7-80de-f47ed305f304',
+          name: formData.name,
+          email: formData.email,
+          phone: formData.phone || 'Not provided',
+          message: formData.message,
+          subject: `Contact Form: Message from ${formData.name}`,
+        }),
+      })
+
+      const data = await response.json()
+
+      if (data.success) {
+        alert('Thank you for your message! We will get back to you soon.')
+        setFormData({ name: '', email: '', phone: '', message: '' })
+      } else {
+        alert('Something went wrong. Please try again or contact us directly.')
+      }
+    } catch (error) {
+      alert('Failed to send message. Please try again or contact us directly at supravertex18@gmail.com')
+    }
   }
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -144,7 +157,7 @@ const Contact = () => {
                 <ContactInfoItem
                   icon={FaEnvelope}
                   title="Email"
-                  details={['supravertex@gmail.com']}
+                  details={['supravertex18@gmail.com']}
                 />
                 <ContactInfoItem
                   icon={FaMapMarkerAlt}
@@ -163,7 +176,7 @@ const Contact = () => {
                   label="WhatsApp"
                   onClick={() => {
                     const msg = 'Hello! I would like to inquire about your services.'
-                    window.open(`https://wa.me/917090181028?text=${encodeURIComponent(msg)}`, '_blank')
+                    window.open(`https://wa.me/918147070249?text=${encodeURIComponent(msg)}`, '_blank')
                   }}
                 />
                 <QuickContactButton
