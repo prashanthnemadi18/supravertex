@@ -1,7 +1,9 @@
 import { useState, useEffect } from 'react'
-import { FaPhone, FaEnvelope, FaMapMarkerAlt, FaLinkedin, FaFacebook, FaInstagram, FaWhatsapp } from 'react-icons/fa'
+import { useNavigate } from 'react-router-dom'
+import { FaPhone, FaEnvelope, FaMapMarkerAlt, FaLinkedin, FaFacebook, FaInstagram, FaWhatsapp, FaArrowLeft } from 'react-icons/fa'
 
 const Contact = () => {
+  const navigate = useNavigate()
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -55,6 +57,15 @@ const Contact = () => {
   return (
     <div className="pt-24 sm:pt-28 pb-12 sm:pb-16">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
+        {/* Back Button */}
+        <button
+          onClick={() => navigate(-1)}
+          className="flex items-center gap-2 text-slate-600 hover:text-blue-600 mb-6 transition-colors font-medium"
+        >
+          <FaArrowLeft size={16} />
+          Back
+        </button>
+
         {/* Header */}
         <div className="mb-8 sm:mb-12">
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-slate-900 mb-2 sm:mb-3">

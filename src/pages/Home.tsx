@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { FaCheckCircle, FaArrowRight, FaCode, FaBrain, FaMobileAlt, FaRocket, FaDollarSign, FaClock } from 'react-icons/fa'
+import { FaCheckCircle, FaArrowRight, FaCode, FaBrain, FaMobileAlt, FaRocket, FaDollarSign, FaClock, FaPhone, FaEnvelope, FaMapMarkerAlt } from 'react-icons/fa'
 
 const Home = () => {
   return (
@@ -176,21 +176,63 @@ const Home = () => {
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section className="py-12 sm:py-16 bg-blue-600">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center">
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white mb-3 sm:mb-4">
-            Ready to Start Your Project?
-          </h2>
-          <p className="text-base sm:text-lg md:text-xl text-blue-100 mb-6 sm:mb-8">
-            Let's discuss how we can help bring your ideas to life
-          </p>
-          <Link
-            to="/contact"
-            className="inline-block bg-white text-blue-600 px-6 sm:px-8 py-3 sm:py-3.5 rounded-lg font-semibold hover:bg-blue-50 transition-colors"
-          >
-            Get in Touch
-          </Link>
+      {/* Contact Us Section */}
+      <section className="py-12 sm:py-16 bg-white">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6">
+          <div className="text-center mb-8 sm:mb-12">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-slate-900 mb-3 sm:mb-4">
+              Contact Us
+            </h2>
+            <p className="text-base sm:text-lg text-slate-600">
+              Get in touch with us for your project needs
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 max-w-5xl mx-auto">
+            {/* Phone */}
+            <button
+              onClick={() => window.open('tel:+918147070249')}
+              className="bg-slate-50 rounded-lg p-6 sm:p-8 text-center border border-slate-200 hover:shadow-md hover:border-blue-600 transition-all cursor-pointer"
+            >
+              <div className="w-14 h-14 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                <FaPhone className="text-blue-600" size={24} />
+              </div>
+              <h3 className="text-lg font-bold text-slate-900 mb-2">Phone</h3>
+              <p className="text-slate-700 font-medium mb-1 hover:text-blue-600">+91 81470 70249</p>
+              <p className="text-slate-600 hover:text-blue-600">+91 91108 55363</p>
+            </button>
+
+            {/* Email */}
+            <button
+              onClick={() => window.open('mailto:supravertex18@gmail.com')}
+              className="bg-slate-50 rounded-lg p-6 sm:p-8 text-center border border-slate-200 hover:shadow-md hover:border-blue-600 transition-all cursor-pointer"
+            >
+              <div className="w-14 h-14 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                <FaEnvelope className="text-blue-600" size={24} />
+              </div>
+              <h3 className="text-lg font-bold text-slate-900 mb-2">Email</h3>
+              <p className="text-slate-700 font-medium hover:text-blue-600">supravertex18@gmail.com</p>
+            </button>
+
+            {/* Location */}
+            <div className="bg-slate-50 rounded-lg p-6 sm:p-8 text-center border border-slate-200 hover:shadow-md transition-all">
+              <div className="w-14 h-14 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                <FaMapMarkerAlt className="text-blue-600" size={24} />
+              </div>
+              <h3 className="text-lg font-bold text-slate-900 mb-2">Location</h3>
+              <p className="text-slate-700 font-medium">Bangalore, Karnataka</p>
+              <p className="text-slate-600">India</p>
+            </div>
+          </div>
+
+          <div className="text-center mt-8 sm:mt-10">
+            <Link 
+              to="/contact"
+              className="inline-block bg-blue-600 text-white px-8 py-3.5 rounded-lg font-semibold hover:bg-blue-700 transition-colors"
+            >
+              Send Us a Message
+            </Link>
+          </div>
         </div>
       </section>
     </div>
